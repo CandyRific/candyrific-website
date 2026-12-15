@@ -86,7 +86,7 @@ watch(() => route.fullPath, closeMenu)
   z-index: 10;
   box-sizing: border-box;
   width: 100%;
-  padding: 0.5rem;
+  padding: 1rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -105,7 +105,7 @@ watch(() => route.fullPath, closeMenu)
 }
 
 .logo-container img {
-  width: 130px;
+  width: 140px;
   height: auto;
   margin-top: 5px;
   display: block;
@@ -115,8 +115,8 @@ watch(() => route.fullPath, closeMenu)
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 40px;
-  height: 40px;
+  width: 48px;
+  height: 48px;
   padding: 0;
   border: none;
   border-radius: 5px;
