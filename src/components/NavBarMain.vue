@@ -86,7 +86,7 @@ watch(() => route.fullPath, closeMenu)
   z-index: 10;
   box-sizing: border-box;
   width: 100%;
-  padding: 1rem;
+  padding: 0.5rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -94,9 +94,20 @@ watch(() => route.fullPath, closeMenu)
   box-shadow: 0 2px 8px rgb(0 0 0 / 20%);
 }
 
+.logo-container {
+  display: flex;
+  align-items: center;
+}
+
+.logo-container a {
+  display: flex;
+  align-items: center;
+}
+
 .logo-container img {
-  width: 120px;
+  width: 130px;
   height: auto;
+  margin-top: 5px;
   display: block;
 }
 
@@ -104,11 +115,11 @@ watch(() => route.fullPath, closeMenu)
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 48px;
-  height: 48px;
+  width: 40px;
+  height: 40px;
   padding: 0;
   border: none;
-  border-radius: 12px;
+  border-radius: 5px;
   background-color: #703795;
   color: white;
   cursor: pointer;
@@ -170,7 +181,7 @@ watch(() => route.fullPath, closeMenu)
   padding: 0.75rem 1rem 1rem;
   background-color: white;
   border-top: 3px solid #F04D86;
-  border-radius: 0 0 16px 16px;
+  border-radius: 0 0 1rem 1rem;
   box-shadow: 0 8px 16px rgb(0 0 0 / 12%);
 }
 
@@ -222,6 +233,7 @@ watch(() => route.fullPath, closeMenu)
 
   .logo-container img {
     width: 200px;
+    margin-top: 0;
   }
 
   .menu-toggle {
