@@ -1,139 +1,275 @@
 <script setup>
+import { ref, watch } from 'vue'
+import { RouterLink, useRoute } from 'vue-router'
+
 import image from '../assets/candyrific_logo.png'
-import { RouterLink } from 'vue-router'
+
+const route = useRoute()
+const isMenuOpen = ref(false)
+const menuToggle = ref(null)
+
+const toggleMenu = () => {
+  isMenuOpen.value = !isMenuOpen.value
+}
+
+const closeMenu = () => {
+  isMenuOpen.value = false
+}
+
+const handleEscape = () => {
+  if (!isMenuOpen.value) return
+
+  closeMenu()
+  menuToggle.value?.focus()
+}
+
+watch(() => route.fullPath, closeMenu)
 </script>
 
 <template>
-  <div class="nav-container">
+  <div class="nav-container" @keydown.esc="handleEscape">
     <div class="logo-container">
-      <RouterLink to="/" aria-label="Candyrific home">
-        <img :src="image" alt="Candyrific" />
+      <RouterLink to="/" aria-label="CandyRific home" @click="closeMenu">
+        <img :src="image" alt="CandyRific" />
       </RouterLink>
     </div>
 
-    <div>
-      <nav aria-label="Main navigation">
-        <ul class="nav-items">
-          <li>
-            <RouterLink to="/about" class="main-nav-link">
-              ABOUT US
-            </RouterLink>
-         
-          </li>
+    <button
+      ref="menuToggle"
+      type="button"
+      class="menu-toggle"
+      :class="{ 'is-open': isMenuOpen }"
+      :aria-expanded="isMenuOpen"
+      :aria-label="isMenuOpen ? 'Close menu' : 'Open menu'"
+      aria-controls="main-navigation"
+      @click="toggleMenu"
+    >
+      <span class="hamburger-icon" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+    </button>
 
-          <li>
-            <RouterLink to="/products" class="main-nav-link">
-              PRODUCTS
-            </RouterLink>
-          </li>
+    <nav
+      id="main-navigation"
+      aria-label="Main navigation"
+      class="main-navigation"
+      :class="{ 'is-open': isMenuOpen }"
+    >
+      <ul class="nav-items">
+        <li>
+          <RouterLink to="/about" class="main-nav-link" @click="closeMenu">
+            ABOUT US
+          </RouterLink>
+        </li>
 
-          <li>
-            <RouterLink to="/contact" class="main-nav-link">
-              CONTACT US
-            </RouterLink>
-          </li>
+        <li>
+          <RouterLink to="/products" class="main-nav-link" @click="closeMenu">
+            PRODUCTS
+          </RouterLink>
+        </li>
 
-          <!-- <li>
-            <a href="#contact" class="main-nav-link">
-              CONTACT US
-            </a>
-          </li> -->
-        </ul>
-      </nav>
-    </div>
+        <li>
+          <RouterLink to="/contact" class="main-nav-link" @click="closeMenu">
+            CONTACT US
+          </RouterLink>
+        </li>
+      </ul>
+    </nav>
   </div>
 </template>
 
 <style scoped>
+.nav-container {
+  position: relative;
+  z-index: 10;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: white;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 20%);
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+}
+
+.logo-container a {
+  display: flex;
+  align-items: center;
+}
+
 .logo-container img {
-  width: 120px;
+  width: 140px;
   height: auto;
+  margin-top: 5px;
   display: block;
 }
 
-.nav-container {
-  padding: 1rem;
+.menu-toggle {
   display: flex;
-  flex-direction: row;
-  justify-content: flex-start;
+  justify-content: center;
   align-items: center;
-  z-index: 2;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: none;
+  border-radius: 5px;
+  background-color: #703795;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.menu-toggle.is-open {
+  background-color: #F04D86;
+}
+
+.hamburger-icon {
+  position: relative;
+  display: block;
+  width: 24px;
+  height: 20px;
+}
+
+.hamburger-icon span {
+  position: absolute;
+  left: 0;
+  display: block;
   width: 100%;
+  height: 3px;
+  border-radius: 4px;
+  background-color: currentColor;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.hamburger-icon span:nth-child(1) {
+  top: 0;
+}
+
+.hamburger-icon span:nth-child(2) {
+  top: 8.5px;
+}
+
+.hamburger-icon span:nth-child(3) {
+  top: 17px;
+}
+
+.menu-toggle.is-open .hamburger-icon span:nth-child(1) {
+  transform: translateY(8.5px) rotate(45deg);
+}
+
+.menu-toggle.is-open .hamburger-icon span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.is-open .hamburger-icon span:nth-child(3) {
+  transform: translateY(-8.5px) rotate(-45deg);
+}
+
+.main-navigation {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  padding: 0.75rem 1rem 1rem;
   background-color: white;
-  overflow-x: scroll;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2)
+  border-top: 3px solid #F04D86;
+  border-radius: 0 0 1rem 1rem;
+  box-shadow: 0 8px 16px rgb(0 0 0 / 12%);
+}
+
+.main-navigation.is-open {
+  display: block;
 }
 
 .nav-items {
   display: flex;
-  flex-direction: row;
-  gap: 0.5rem;
-  list-style-type: none;
-  flex-grow: 1;
-  white-space: nowrap;
-  font-size: 1rem;
-  padding-inline-start: 10px;
-  font-weight: bold;
-}
-
-.nav-items li {
-  white-space: nowrap;
-  display: flex;
-  align-items: center;
+  flex-direction: column;
+  gap: 0.35rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
 
 .main-nav-link {
-  font-size: clamp(1rem, 1vh, 1.5rem);
+  display: block;
+  padding: 0.85rem 1rem;
   color: #703795;
-  text-decoration: underline;
   font-family: 'Fredoka', sans-serif;
-  padding: 0.3rem;
+  font-size: 1.2rem;
   font-weight: 600;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-@media (min-width: 768px) {
-  .logo-container img {
-    width: 200px;
-    height: auto;
-    display: block;
-  }
-
-  .nav-container {
-    max-height: 15vh;
-    padding: 1.5rem;
-    display: flex;
-    flex-direction: row;
-    justify-content: flex-start;
-    align-items: center;
-    background-color: white;
-    overflow-x: hidden;
-    overflow-y: hidden;
-  }
-
-  .nav-items {
-    display: flex;
-    flex-direction: row;
-    gap: 3rem;
-    justify-content: flex-end;
-    list-style-type: none;
-    flex-grow: 1;
-    padding-inline-start: 40px;
-  }
-
-  .main-nav-link {
-    font-size: x-large;
-    color: #703795;
-    text-decoration: none;
-    font-family: 'Fredoka', sans-serif;
-    padding: 0.3rem;
-    font-weight: 600;
-  }
-
+@media (hover: hover) {
+  .menu-toggle:hover,
   .main-nav-link:hover {
     color: white;
     background-color: #F04D86;
+  }
+}
+
+.menu-toggle:focus-visible,
+.main-nav-link:focus-visible,
+.logo-container a:focus-visible {
+  outline: 3px solid #01AEF0;
+  outline-offset: 4px;
+}
+
+@media (min-width: 768px) {
+  .nav-container {
+    padding: 1.5rem;
+    justify-content: flex-start;
+  }
+
+  .logo-container img {
+    width: 200px;
+    margin-top: 0;
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+
+  .main-navigation {
+    display: block;
+    position: static;
+    padding: 0;
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    margin-left: 40px;
+  }
+
+  .nav-items {
+    flex-direction: row;
+    gap: clamp(1.25rem, 3vw, 3rem);
+    align-items: center;
+  }
+
+  .main-nav-link {
+    padding: 0.3rem;
+    font-size: x-large;
+    white-space: nowrap;
     border-radius: 5px;
-    text-decoration: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-toggle,
+  .hamburger-icon span,
+  .main-nav-link {
+    transition: none;
   }
 }
 </style>
