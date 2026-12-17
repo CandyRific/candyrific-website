@@ -1,8 +1,6 @@
-
 <script setup>
 import {
   computed,
-  nextTick,
   onMounted,
   onUnmounted,
   ref
@@ -162,7 +160,7 @@ onUnmounted(() => {
 <template>
   <section
     class="carousel-wrapper"
-    aria-labelledby="carousel-section-title"
+    aria-label="Featured products"
   >
     <div class="carousel-container">
 
@@ -286,6 +284,7 @@ onUnmounted(() => {
         <div
           v-if="desktopItems.length > 1"
           class="carousel-circles"
+          role="group"
           aria-label="Carousel navigation"
         >
           <button
@@ -297,7 +296,7 @@ onUnmounted(() => {
               'carousel-circle-background':
                 currentCarouselPosition === index
             }"
-            :aria-label="`Go to slide ${index + 1}`"
+            :aria-label="`Go to slide ${index + 1} of ${desktopItems.length}`"
             :aria-current="
               currentCarouselPosition === index
                 ? 'true'
@@ -514,39 +513,59 @@ onUnmounted(() => {
 
 .carousel-circles {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
 
-  gap: 0.65rem;
-  margin-top: 1.5rem;
+  gap: 0.25rem;
+  margin-top: 1rem;
 }
 
 .carousel-circle {
-  width: 0.9rem;
-  height: 0.9rem;
+  display: grid;
+  place-items: center;
+
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
   padding: 0;
 
-  border: 2px solid #703795;
+  border: none;
   border-radius: 50%;
   background: transparent;
   cursor: pointer;
+}
+
+.carousel-circle::before {
+  content: '';
+  display: block;
+  box-sizing: border-box;
+
+  width: 0.9rem;
+  height: 0.9rem;
+
+  border: 2px solid #703795;
+  border-radius: 50%;
+  background: rgba(112, 55, 149, 0.15);
 
   transition:
     background-color 0.2s ease,
     transform 0.2s ease;
 }
 
-.carousel-circle:hover {
+.carousel-circle:hover::before {
+  background: rgba(112, 55, 149, 0.4);
   transform: scale(1.15);
 }
 
-.carousel-circle-background {
+.carousel-circle-background::before,
+.carousel-circle-background:hover::before {
   background: #703795;
 }
 
 .carousel-circle:focus-visible {
-  outline: 3px solid rgba(1, 174, 240, 0.3);
-  outline-offset: 3px;
+  outline: 2px solid #703795;
+  outline-offset: 2px;
 }
 
 /* ========================================
@@ -593,7 +612,7 @@ onUnmounted(() => {
 @media (prefers-reduced-motion: reduce) {
   .carousel-image-track,
   .carousel-arrow,
-  .carousel-circle {
+  .carousel-circle::before {
     transition: none;
   }
 }
