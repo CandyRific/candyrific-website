@@ -91,6 +91,13 @@ watch(() => route.fullPath, closeMenu)
   justify-content: space-between;
   align-items: center;
   background-color: white;
+  border-top: 4px solid transparent;
+  border-image: linear-gradient(
+    90deg,
+    #703795 0%,
+    #F04D86 50%,
+    #01AEF0 100%
+  ) 1;
   box-shadow: 0 2px 8px rgb(0 0 0 / 20%);
 }
 
