@@ -19,7 +19,6 @@ onMounted(async () => {
 <template>
 
   <header>
-    <NavBarTop />
     <NavBarMain />
   </header>
 
